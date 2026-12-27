@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+/*
+ * TOSS Cafe — Refined Heritage 60-30-10
+ * Sumber: docs/docs-spec/01_*_design_system_*.md & ekspor Google Stitch (/docs/ui-plan/)
+ * ATURAN KETAT: nol putih murni & nol hitam murni. Gunakan Soft Mist (#F4F3F6) & Deep Ink (#0D1F33).
+ */
+:root {
+  /* 60% — Nebulous December */
+  --toss-canvas: #b6b5c0;
+  --toss-surface-light: #f4f3f6;
+  --toss-surface-subtle: #e2e1e5;
+  --toss-border-subtle: #cccbd2;
+  --toss-border-default: #9a99a8;
+  --toss-text-muted: #504f5f;
+
+  /* 30% — Inca Gold */
+  --toss-secondary: #a56b1c;
+  --toss-secondary-hover: #875817;
+  --toss-secondary-soft: #f7edde;
+  --toss-border-warm: #e7bf88;
+  --toss-text-warm-dark: #2b1c08;
+
+  /* 10% — Poseidon */
+  --toss-accent-primary: #173a5e;
+  --toss-accent-hover: #1e4a76;
+  --toss-accent-active: #112b46;
+  --toss-focus-ring: #548fc9;
+  --toss-accent-soft: #dde8f3;
+  --toss-text-primary: #0d1f33;
+
+  /* Bayangan bernuansa Poseidon (tanpa hitam murni) */
+  --toss-shadow-nav: 0 4px 16px rgba(13, 31, 51, 0.06);
+  --toss-shadow-card: 0 8px 24px rgba(13, 31, 51, 0.08);
+  --toss-shadow-modal: 0 16px 40px rgba(13, 31, 51, 0.14);
+
+  /* Radius (01_DESIGN_SYSTEM.md: Tombol = 8px, Kartu = 12px–16px) */
+  --toss-radius-button: 8px;
+  --toss-radius-card: 12px;
+  --toss-radius-card-lg: 16px;
+
+  /* Layout */
+  --toss-max-width: 1360px;
+
+  --background: var(--toss-canvas);
+  --foreground: var(--toss-text-primary);
+}
+
+@theme inline {
+  /* Warna Semantik 60-30-10 */
+  --color-canvas: var(--toss-canvas);
+  --color-surface-light: var(--toss-surface-light);
+  --color-surface-subtle: var(--toss-surface-subtle);
+  --color-border-subtle: var(--toss-border-subtle);
+  --color-border-default: var(--toss-border-default);
+  --color-text-muted: var(--toss-text-muted);
+
+  --color-secondary: var(--toss-secondary);
+  --color-secondary-hover: var(--toss-secondary-hover);
+  --color-secondary-soft: var(--toss-secondary-soft);
+  --color-border-warm: var(--toss-border-warm);
+  --color-text-warm-dark: var(--toss-text-warm-dark);
+
+  --color-accent-primary: var(--toss-accent-primary);
+  --color-accent-hover: var(--toss-accent-hover);
+  --color-accent-active: var(--toss-accent-active);
+  --color-focus-ring: var(--toss-focus-ring);
+  --color-accent-soft: var(--toss-accent-soft);
+  --color-text-primary: var(--toss-text-primary);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Font Family (Stitch + 01_DESIGN_SYSTEM.md) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-headline: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-title: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-label: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Skala Tipografi Stitch */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 60px;
+  --text-display-lg--letter-spacing: -1.1px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.8px;
+  --text-headline-lg--font-weight: 800;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg-mobile--font-weight: 800;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--letter-spacing: -0.4px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.3px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.2px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 25px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.96px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.88px;
+  --text-label-sm--font-weight: 600;
+
+  /* Radius */
+  --radius-button: var(--toss-radius-button);
+  --radius-card: var(--toss-radius-card);
+  --radius-card-lg: var(--toss-radius-card-lg);
+
+  /* Bayangan */
+  --shadow-nav: var(--toss-shadow-nav);
+  --shadow-card: var(--toss-shadow-card);
+  --shadow-modal: var(--toss-shadow-modal);
+
+  /* Skala Spasi 8px Stitch */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 96px;
+  --spacing-section-mobile: 48px;
+
+  --container-toss: var(--toss-max-width);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--toss-accent-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+}
+
+/* Penahanan scroll latar dialog tanpa memutasi overflow body */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(17, 43, 70, 0.7);
+}
+
+:focus-visible {
+  outline: 2px solid var(--toss-focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--toss-accent-soft);
+  color: var(--toss-text-primary);
+}
+
+/* Garis titik harga menu ala Stitch */
+.menu-dots {
+  background-image: radial-gradient(circle, var(--toss-border-default) 1px, transparent 1px);
+  background-position: bottom;
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+}
+
+/* Marquee — dimatikan total saat prefers-reduced-motion */
+@keyframes toss-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes toss-marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.toss-marquee-track {
+  animation: toss-marquee 28s linear infinite;
+}
+
+.toss-marquee-track-reverse {
+  animation: toss-marquee-reverse 32s linear infinite;
+}
+
+.toss-marquee:hover .toss-marquee-track,
+.toss-marquee:hover .toss-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Buku Menu 3D — perspektif fisik & bayangan punggung kertas (Poseidon tint) */
+.toss-book-perspective {
+  perspective: 1800px;
+}
+
+.toss-book-spine {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(13, 31, 51, 0.05) 45%,
+    rgba(13, 31, 51, 0.16) 50%,
+    rgba(13, 31, 51, 0.05) 55%,
+    transparent 100%
+  );
+}
+
+/* Tipografi kinetik outline untuk seksi Moods & Dual Craft */
+.toss-text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--toss-accent-primary);
+}
+
+.toss-text-outline-warm {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--toss-border-warm);
+}
+
+/* Cincin konsentris netral untuk panggung spotlight */
+.toss-concentric-rings {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(231, 191, 136, 0.22) 48.4%, transparent 49%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(231, 191, 136, 0.16) 62.4%, transparent 63%),
+    radial-gradient(circle at 50% 50%, transparent 76%, rgba(231, 191, 136, 0.12) 76.4%, transparent 77%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .toss-marquee-track,
+  .toss-marquee-track-reverse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

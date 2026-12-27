@@ -1,0 +1,1091 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOSS Cafe (Mobile) — Est. 2015 | #TOSSupyourday</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#B6B5C0',
+        'surface-light': '#F4F3F6',
+        'surface-subtle': '#E2E1E5',
+        'border-subtle': '#CCCBD2',
+        'border-default': '#9A99A8',
+        'text-muted': '#504F5F',
+        'secondary': '#A56B1C',
+        'secondary-hover': '#875817',
+        'secondary-soft': '#F7EDDE',
+        'border-warm': '#E7BF88',
+        'text-warm-dark': '#2B1C08',
+        'accent-primary': '#173A5E',
+        'accent-hover': '#1E4A76',
+        'accent-active': '#112B46',
+        'focus-ring': '#548FC9',
+        'accent-soft': '#DDE8F3',
+        'text-primary': '#0D1F33',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.88px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes toss-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: toss-marquee 26s linear infinite;
+    }
+    .menu-dots {
+      background-image: radial-gradient(circle, #9A99A8 1px, transparent 1px);
+      background-position: bottom;
+      background-size: 6px 1px;
+      background-repeat: repeat-x;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body min-h-[884px] antialiased pb-11 overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- 1. Sticky Top Bar (390px Mobile) -->
+  <header class="sticky top-0 z-50 bg-surface-light border-b border-border-default shadow-[0_4px_16px_rgba(13,31,51,0.06)]">
+    <div class="px-5 h-16 flex items-center justify-between gap-2">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBigKQwx9zOcFQaAEgaV-Y8w3H7Kv2yN6ecIOSfB7l_QQho-613j9p99a7QDiLBNbMVOGhrykhQrJbNHvtsnDX4P_VxIWIfuAJnWd4L6vlGs-tTajZmOh60mdQpyJHZhMleuWFdMJp_pcZFDv8Ca82fMhvfxU8fcp4vKQF_cQbeLRxDHklEfhuSRMdMPVyB2kyVHZoU3Y_CEuheNVD4SuFqftX1lIgevIl1rdnrrDsuC4Qnk27Zi6VTwfR8" alt="Logo Resmi TOSS Cafe" class="w-9 h-9 rounded object-cover border border-border-default">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-accent-primary leading-none">TOSS Cafe</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-hover uppercase leading-tight">Est. 2015</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" id="nav-branch-btn" class="open-branch-modal inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-border-default hover:border-accent-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md"><span id="nav-branch-name">Tanray</span> ▾</span>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="w-10 h-10 rounded bg-surface-subtle text-accent-primary flex items-center justify-center border border-border-subtle">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Navigasi Mobile" hidden class="px-5 py-4 bg-surface-light border-t border-border-subtle flex flex-col gap-3">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#beranda" class="mobile-nav-link px-3 py-2 rounded bg-accent-soft text-accent-primary font-label text-label-md text-center">BERANDA</a>
+        <a href="#atur-meja" class="mobile-nav-link px-3 py-2 rounded bg-surface-subtle text-text-primary font-label text-label-md text-center">ATUR MEJA</a>
+        <a href="#menu" class="mobile-nav-link px-3 py-2 rounded bg-surface-subtle text-text-primary font-label text-label-md text-center">BUKU MENU</a>
+        <a href="#reservasi" class="mobile-nav-link px-3 py-2 rounded bg-surface-subtle text-text-primary font-label text-label-md text-center">CABANG</a>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <a href="#reservasi" class="mobile-nav-link py-2.5 px-3 rounded border-[1.5px] border-accent-primary text-accent-primary font-label text-label-md text-center">JELAJAH 3D</a>
+        <a href="#reservasi" class="mobile-nav-link py-2.5 px-3 rounded bg-accent-primary text-surface-light font-label text-label-md text-center">PESAN MEJA</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section (Stacked Mobile) -->
+    <section id="beranda" class="bg-canvas overflow-hidden pt-8 pb-6">
+      <div class="px-5 flex flex-col gap-5">
+        <div class="flex flex-col items-start gap-3">
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-md uppercase text-text-warm-dark">
+            #TOSSUPYOURDAY • EST. 2015
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-accent-primary text-balance">
+            Robak Rendang Cheese
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-text-primary text-pretty">
+            Roti bakar tebal renyah dengan isian rendang sapi empuk dan lelehan keju gurih. Paling pas buat teman nugas atau kumpul rame-rame.
+          </p>
+
+          <div class="w-full flex items-center justify-between gap-3 pt-1">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary uppercase">Mulai Dari</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent-primary tabular-nums">Rp 29k</span>
+            </div>
+
+            <a href="#atur-meja" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-accent-primary text-surface-light hover:bg-accent-hover active:bg-accent-active transition-colors duration-state-change shadow-[0_8px_24px_rgba(13,31,51,0.14)]">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">LIHAT MENU</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Slide Progress Bar -->
+          <div class="w-full pt-1 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">01 / 06 Menu Unggulan</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">100% Halal</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-light rounded-full overflow-hidden border border-border-subtle">
+              <div class="w-1/3 h-full bg-accent-primary rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular Wooden Turntable Platter -->
+        <div class="relative flex items-center justify-center pt-2 pb-4">
+          <div class="relative w-[300px] h-[300px] rounded-full bg-surface-light p-3 border border-border-default shadow-[0_16px_40px_rgba(13,31,51,0.14)] flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-2zTEzLWjBiSQvJa2hPzBzMd85py5C1QGnN4B2duF1B3C_hJQQIBhNhUYk5vois2VZWv2l29d-4BXIeKUHTxzG8PRa4GNgtwzE8LE--iQsi0G05u7lBGqAXbp_BrbvFWnIOr1c6gXRN85Iyw_rQbHcJt_EKs3TmpQQFcAMiqFxgz3X-C89fb29Ypsj4H81_06yhiZJcyg2uciS1598lyBeAaFoVWnsscrSbAvToUUPg2BCwhINQ" alt="Platter menu unggulan TOSS Cafe" class="w-full h-full object-cover rounded-full border-4 border-border-warm">
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-secondary-soft border border-border-warm shadow-[0_8px_24px_rgba(13,31,51,0.08)] whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-warm-dark uppercase">
+                TOSS CAFE • EST. 2015 • #TOSSUPYOURDAY
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. "Atur Mejamu Sendiri" Section (Mobile) -->
+    <section id="atur-meja" class="bg-canvas py-10">
+      <div class="px-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="inline-flex w-fit px-3 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm uppercase text-text-warm-dark">
+              SIMULASI PRE-ORDER MEJA
+            </span>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent-primary">
+              Atur Mejamu Sendiri
+            </h2>
+          </div>
+
+          <button type="button" id="builder-branch-btn" class="open-branch-modal inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-light border border-border-default hover:border-accent-primary transition-colors">
+            <span class="material-symbols-outlined text-accent-primary text-body-lg" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-primary">Cabang: <span id="builder-branch-name">Tanray</span> ▾</span>
+          </button>
+        </div>
+
+        <!-- Centered Circular Wooden Table Visual -->
+        <div class="bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col items-center gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-accent-primary">Visual Meja #W4</span>
+            <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-accent-soft text-accent-primary font-label text-label-md">3 Item Aktif</span>
+          </div>
+          <div class="w-48 h-48 rounded-full p-2 bg-secondary-soft border border-border-warm shadow-[0_8px_24px_rgba(13,31,51,0.08)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXf2rFgJEZqMB8QTV9kdbcPtu1M6eJ0_1lcy7eXkWdrhk4KRMfCYPVIaQ8MzYPDCY0vqv3UXH0LIGI8btnrkOKM-kKZIOPMNFfH1Iewx74Ph6ra2k9WC9gQTjUF6GFXfDYoxo1zCZXLtx36YJee_kLKSvQGvJgQBJMR3d8JDn3wFB_wQ4yuk5BM4QNi9h0M6hhjlH06oluCZGyGdPHRwKmSQ-06M__Xz-hTVhZNUCcZEFvdkvRDJEwsDLnkFSh8m8" alt="Visual meja kayu bundar TOSS" class="w-full h-full object-cover rounded-full">
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-muted text-center">
+            Terisi otomatis: Robak Rendang Cheese, TOSS Cassava &amp; Iced Biscoff Coffee.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs (Horizontal Scroll) -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="builder-tabs">
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-accent-primary font-label text-label-md">ROTI BAKAR</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-light text-text-primary border border-border-subtle font-label text-label-md">NASI</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-light text-text-primary border border-border-subtle font-label text-label-md">MIE</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-light text-text-primary border border-border-subtle font-label text-label-md">SNACKS</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-light text-text-primary border border-border-subtle font-label text-label-md">MINUMAN</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-light text-text-primary border border-border-subtle font-label text-label-md">SHAVED ICE</button>
+        </div>
+
+        <!-- Horizontal Swipeable Menu Cards -->
+        <div class="flex gap-3 overflow-x-auto no-scrollbar snap-x pb-2">
+          <div class="w-[210px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-hover">ROTI BAKAR</span>
+              <h3 class="font-title text-title-md text-accent-primary mt-0.5">Robak Rendang Cheese</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border-subtle">
+              <span class="font-headline text-title-lg text-accent-primary tabular-nums">29k</span>
+              <button type="button" class="add-item-btn w-9 h-9 rounded bg-accent-primary text-surface-light flex items-center justify-center" data-name="Robak Rendang Cheese" data-price="29" aria-label="Tambah Robak Rendang Cheese">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-[210px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-hover">ROTI BAKAR</span>
+              <h3 class="font-title text-title-md text-accent-primary mt-0.5">Robak Coklat Lotus</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border-subtle">
+              <span class="font-headline text-title-lg text-accent-primary tabular-nums">23k</span>
+              <button type="button" class="add-item-btn w-9 h-9 rounded bg-accent-primary text-surface-light flex items-center justify-center" data-name="Robak Coklat Lotus" data-price="23" aria-label="Tambah Robak Coklat Lotus">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-[210px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-hover">SNACKS</span>
+              <h3 class="font-title text-title-md text-accent-primary mt-0.5">TOSS Cassava</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border-subtle">
+              <span class="font-headline text-title-lg text-accent-primary tabular-nums">15k</span>
+              <button type="button" class="add-item-btn w-9 h-9 rounded bg-accent-primary text-surface-light flex items-center justify-center" data-name="TOSS Cassava" data-price="15" aria-label="Tambah TOSS Cassava">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-[210px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-hover">MINUMAN</span>
+              <h3 class="font-title text-title-md text-accent-primary mt-0.5">Iced Biscoff Coffee</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border-subtle">
+              <span class="font-headline text-title-lg text-accent-primary tabular-nums">20k</span>
+              <button type="button" class="add-item-btn w-9 h-9 rounded bg-accent-primary text-surface-light flex items-center justify-center" data-name="Iced Biscoff Coffee" data-price="20" aria-label="Tambah Iced Biscoff Coffee">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Disabled HABIS Card -->
+          <div class="w-[210px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-text-muted">NASI</span>
+              <h3 class="font-title text-title-md text-text-muted line-through mt-0.5">Nasi Gulai Ayam</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border-subtle">
+              <span class="font-headline text-title-lg text-text-muted tabular-nums">32k</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-subtle border border-border-subtle font-label text-label-md text-text-muted">HABIS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick-add Extras -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-label text-label-md text-text-primary">Extras:</span>
+          <button type="button" class="add-item-btn px-3 py-1.5 rounded bg-secondary-soft border border-border-warm text-text-warm-dark font-label text-label-md" data-name="Saus Cheese" data-price="4">+ Saus Cheese +4k</button>
+          <button type="button" class="add-item-btn px-3 py-1.5 rounded bg-secondary-soft border border-border-warm text-text-warm-dark font-label text-label-md" data-name="Lotus" data-price="4">+ Lotus +4k</button>
+          <button type="button" class="add-item-btn px-3 py-1.5 rounded bg-secondary-soft border border-border-warm text-text-warm-dark font-label text-label-md" data-name="Telur" data-price="5">+ Telur +5k</button>
+        </div>
+
+        <!-- Warm Inca Soft Mejamu Summary Bar -->
+        <aside class="bg-secondary-soft border border-border-warm rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2 border-b border-border-warm">
+            <h3 class="font-title text-title-md text-text-warm-dark">MEJAMU</h3>
+            <span class="font-label text-label-md text-secondary-hover">Cabang <span class="mejamu-branch-label">Tanray</span></span>
+          </div>
+          <ul id="mejamu-list" class="flex flex-col gap-1.5 text-text-warm-dark">
+            <li class="flex items-center justify-between font-body text-body-md">
+              <span>1× Robak Rendang Cheese</span>
+              <span class="font-label tabular-nums">29k</span>
+            </li>
+            <li class="flex items-center justify-between font-body text-body-md">
+              <span>1× TOSS Cassava</span>
+              <span class="font-label tabular-nums">15k</span>
+            </li>
+            <li class="flex items-center justify-between font-body text-body-md">
+              <span>1× Iced Biscoff Coffee</span>
+              <span class="font-label tabular-nums">20k</span>
+            </li>
+          </ul>
+          <div class="pt-2 border-t border-border-warm flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase text-text-warm-dark">Estimasi</span>
+              <span id="mejamu-total" class="font-headline text-title-lg text-accent-primary tabular-nums">Rp 64k</span>
+            </div>
+            <a href="#reservasi" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-accent-primary text-surface-light font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span>PESAN WHATSAPP</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. "Lagi Pengen Apa?" Craving Strip -->
+    <section class="bg-surface-light border-y border-border-subtle py-8">
+      <div class="px-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-accent-primary">Lagi Pengen Apa?</h2>
+          <span class="font-label text-label-sm uppercase text-secondary-hover">7 KATEGORI</span>
+        </div>
+        <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+          <a href="#menu" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">bakery_dining</span>
+            <span class="font-label text-label-md text-text-warm-dark">Roti Bakar</span>
+          </a>
+          <a href="#menu" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">rice_bowl</span>
+            <span class="font-label text-label-md text-text-warm-dark">Nasi Goreng</span>
+          </a>
+          <a href="#menu" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">dinner_dining</span>
+            <span class="font-label text-label-md text-text-warm-dark">Nasi Lemak</span>
+          </a>
+          <a href="#menu" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">ramen_dining</span>
+            <span class="font-label text-label-md text-text-warm-dark">TOSS Noodles</span>
+          </a>
+          <a href="#menu" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">tapas</span>
+            <span class="font-label text-label-md text-text-warm-dark">Snacks</span>
+          </a>
+          <a href="#minuman" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">local_cafe</span>
+            <span class="font-label text-label-md text-text-warm-dark">Kopi &amp; Coklat</span>
+          </a>
+          <a href="#minuman" class="w-24 shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-md bg-secondary-soft border border-border-warm text-center">
+            <span class="material-symbols-outlined text-title-lg text-accent-primary" aria-hidden="true">icecream</span>
+            <span class="font-label text-label-md text-text-warm-dark">Shaved Ice</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. "Dapur TOSS" Banner & Horizontal Swipeable Favorite Cards -->
+    <section class="relative pb-10">
+      <div class="bg-secondary pt-10 pb-20 px-5">
+        <div class="flex flex-col items-start gap-3">
+          <span class="inline-flex px-3 py-1 rounded-full bg-accent-active text-surface-light font-label text-label-sm uppercase">
+            DAPUR TOSS CAFE • SEJAK 2015
+          </span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-surface-light text-balance">
+            Robak Hangat, Bumbu Mantap, Pas Buat Rame-Rame
+          </h2>
+          <a href="#menu" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-light text-accent-primary font-label text-label-md shadow-[0_8px_24px_rgba(13,31,51,0.14)]">
+            <span>LIHAT SEMUA MENU</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="px-5 -mt-12">
+        <div class="flex gap-3.5 overflow-x-auto no-scrollbar snap-x pb-2">
+          <!-- Card 1 -->
+          <article class="w-[248px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg overflow-hidden shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBR2QxPSGATWgTKeXtUlvJR1cRBG6P8OW5EZKcaDk94y80RhNPZO-2Dr6tbZm8ymfWKf2i4gIJmgsN_sRbqxoxWCGjlQpXJxr84j83T9-E_PfF_09lvtoZ7QtU5o88b_lVcjZPeuk-ZWMS8z2dR-oRSdheRAj9CXpuImcXYv4MLoj_OY-JWMizMwGlbp1yRosG_tcd_QwQczCatx4xrmRGGzzAITKiWD4WTx164DO_gvIrIXzKA5BGIx190Es4" alt="Paket Kenyang 2" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-accent-soft border border-border-default font-label text-label-sm text-accent-primary">Favorit</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-accent-primary tabular-nums">PAKET KENYANG 2 — 31k</h3>
+                <p class="font-body text-body-md text-text-muted">Nasi hangat, ayam goreng renyah, sambal mantap &amp; es teh.</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <button type="button" class="add-item-btn w-full py-2 px-3 rounded border-[1.5px] border-accent-primary text-accent-primary font-label text-label-md" data-name="Paket Kenyang 2" data-price="31">+ ke Meja</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="w-[248px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg overflow-hidden shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAydt3G3lMLS49bYyeclvfOfImKECAvVFIQBXGOHz0vVFMEC6SVcUKikslqVHSTv69hh1SEWHo33uHrCKyNJSeNktUinlqVCGLjzBO3DE96z6JGPG3hbxLbC2gkELvf_zeqt3Msp37q9sLhdae1e-7AFp67CXSzNMKih8CYI8jSfgJjyML9iWIcnj9nJZzHLKigL9apIVm3txx8ij3cc_8tmJXJypoewp5hTp-6btBVgkaSWktA3-Kcvx3ZVVpgPk-PyA" alt="Nasi Gulai Rendang" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Special Ramadhan</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-accent-primary tabular-nums">NASI GULAI RENDANG — 31k</h3>
+                <p class="font-body text-body-md text-text-muted">Rendang daging sapi empuk disiram kuah gulai rempah khas TOSS.</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <button type="button" class="add-item-btn w-full py-2 px-3 rounded border-[1.5px] border-accent-primary text-accent-primary font-label text-label-md" data-name="Nasi Gulai Rendang" data-price="31">+ ke Meja</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="w-[248px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg overflow-hidden shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKwLgOKUo9RN5GLRJmk9P4LFW7n6aYKGL1z_EWJTEwQbnF1-M1JHHTBMNTzNgePnuk3obttjOhqyACEQ7Z-eW1y_-247aJRDyFvYttJczAQLabFbrqDflRE4qGieHRl8_nCOGeL0gNH7edn7ycEpxAHuVS3REB5X8U4cnRNt6tNxWKG3NoxRgcBLGxPdPmjkK0RlUy-n4wZGbqDX4YapgCHOe_wH73lGbs5InWPMcHwv6-2dNZ0TNXtyIk1eVp7-hNQg" alt="Roti Canai Rendang" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Special Ramadhan</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-accent-primary tabular-nums">ROTI CANAI RENDANG — 28k</h3>
+                <p class="font-body text-body-md text-text-muted">Roti canai berlapis renyah disajikan dengan cocolan rendang gurih.</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <button type="button" class="add-item-btn w-full py-2 px-3 rounded border-[1.5px] border-accent-primary text-accent-primary font-label text-label-md" data-name="Roti Canai Rendang" data-price="28">+ ke Meja</button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="w-[248px] shrink-0 snap-start bg-surface-light border border-border-subtle rounded-lg overflow-hidden shadow-[0_8px_24px_rgba(13,31,51,0.08)] flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWR-HOmsZektL9k9TF16XVS3saf3siLfbFTEA6Di3L10-ckyAEqSklWWDAPwdX3XNcp96oCeOWvmnJKmbyHFJJCIbOASdSIDdt9j22bLDCPXKmffxZCduBCTbM1Vq82SHo1Bwa8pbrYaYpxQ6A-oOATOsSnQcnYfDmX7hhxz-yJjfiU8cL-HJxhm9fcxuTdEg3RAsLLyLenijFGuOi5-ZH1XtfLlXG1UyBs3MC5P3twZdHCDo7v2d2Qw" alt="Kids Chicken Bento" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Gratis Mainan</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-accent-primary tabular-nums">KIDS CHICKEN BENTO — 26k</h3>
+                <p class="font-body text-body-md text-text-muted">Menu ramah anak lengkap dengan ayam crispy, nasi, dan mainan seru.</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <button type="button" class="add-item-btn w-full py-2 px-3 rounded border-[1.5px] border-accent-primary text-accent-primary font-label text-label-md" data-name="Kids Chicken Bento" data-price="26">+ ke Meja</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. "Suasana di TOSS" Stacked Wide Rounded Space Cards -->
+    <section class="bg-canvas py-10">
+      <div class="px-5 flex flex-col gap-4">
+        <div class="text-center flex flex-col items-center gap-1">
+          <span class="inline-flex px-3 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm uppercase text-text-warm-dark">
+            RUANG &amp; FASILITAS
+          </span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent-primary">Suasana di TOSS</h2>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="relative h-48 rounded-lg overflow-hidden border-2 border-accent-primary shadow-[0_8px_24px_rgba(13,31,51,0.12)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNelAgBcl5iE_t_vMsLKR6tCmTj560fC9nb1magB-7xj9MaGQ8bZ2sl75fC0Uz-goZNBVE3ut04R2NY9XtlmAXqta4aRcE0SJvRc-F5VH_eOj6mwPiqxZxaR0wCleQ-ue3rRO9MvWZjksRyL_ljdcJtK5YelktsTgVPi4blYXxV7ZRqmoH-Gld_HCq6xQvjdONLRriCMsvJVGgaeqfGB9hQ0VUP-bpPwBWTeGCZj1r7Lb0OXUfBWZXtkn5" alt="Indoor Full AC / Area WFC" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-surface-light text-accent-primary font-label text-label-sm">Favorit WFC</span>
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-accent-active/90 text-surface-light">
+              <h3 class="font-title text-title-md">Indoor Full AC / Area WFC</h3>
+              <p class="font-body text-body-md text-accent-soft">Wi-Fi Kencang &amp; Banyak Colokan</p>
+            </div>
+          </div>
+
+          <div class="relative h-44 rounded-lg overflow-hidden border border-border-subtle shadow-[0_8px_24px_rgba(13,31,51,0.08)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGSPJ_UOItiQ1_PvXOa0LuG5_GvCDdaVdd5fZUWE8fBNZ0UF2Wv0iPKpK7GPbGsOKcvJjT018kq9T3rRroiMl-6vVTpI56ezZSoo4kzW5JN-cR7N4mcTR5PEZRPv77ZcKvHwwFmw6PBU9Os-OofMzq1TtD-OKDOZkf3UZOtRQFVbmswbHJM6o1C1parefKUCdSSGd9ar5uMWQ4GdEwy2zZbNdz6wlZs59xkV5JwcFy1V7V_tIlmLWVIsm8c8M" alt="Meja Keluarga &amp; Grup Besar" class="w-full h-full object-cover">
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-accent-active/90 text-surface-light">
+              <h3 class="font-title text-title-md">Meja Keluarga &amp; Grup Besar</h3>
+              <p class="font-body text-body-md text-accent-soft">Kapasitas 6–10 orang</p>
+            </div>
+          </div>
+
+          <div class="relative h-44 rounded-lg overflow-hidden border border-border-subtle shadow-[0_8px_24px_rgba(13,31,51,0.08)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpIvGQJGmgeTTpUW-qFzYVqyAbkNIUQ-3_e5ZOuVOdZxxYC9Q89xLJULdlJjMmFhMrU9I5kKy0rh5AKmUlsbnM2JROhyHLjmixPRw5mpj0xGgTbtThUot574YRCiMTfswx-DMYetkSNrQJWepyU_jsyHvD44vWhl5XNZGkUrjPcHxO9QCjgsmiaHKjwPzoRBLNIiXVRgGhlb447_zXql3CfRes35ro7qyLtrW1dH4PV20kADhwufvsdn7I" alt="Kids Corner Ramah Keluarga" class="w-full h-full object-cover">
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-accent-active/90 text-surface-light">
+              <h3 class="font-title text-title-md">Kids Corner Ramah Keluarga</h3>
+              <p class="font-body text-body-md text-accent-soft">Area bermain aman untuk anak</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. "Buka Buku Menu" Compact 2-Page Spread -->
+    <section id="menu" class="bg-surface-light border-y border-border-subtle py-12">
+      <div class="px-5 flex flex-col gap-5">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBigKQwx9zOcFQaAEgaV-Y8w3H7Kv2yN6ecIOSfB7l_QQho-613j9p99a7QDiLBNbMVOGhrykhQrJbNHvtsnDX4P_VxIWIfuAJnWd4L6vlGs-tTajZmOh60mdQpyJHZhMleuWFdMJp_pcZFDv8Ca82fMhvfxU8fcp4vKQF_cQbeLRxDHklEfhuSRMdMPVyB2kyVHZoU3Y_CEuheNVD4SuFqftX1lIgevIl1rdnrrDsuC4Qnk27Zi6VTwfR8" alt="Logo TOSS Cafe" class="w-10 h-10 rounded object-cover border border-border-default">
+          <div>
+            <span class="font-label text-label-sm uppercase text-secondary-hover">KATALOG LENGKAP 91 MENU</span>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent-primary">Buka Buku Menu</h2>
+          </div>
+        </div>
+
+        <div class="rounded-lg overflow-hidden border border-border-default shadow-[0_8px_24px_rgba(13,31,51,0.10)] flex flex-col">
+          <!-- Left Page (#F7EDDE) -->
+          <div class="bg-secondary-soft p-5 border-b border-border-warm flex flex-col gap-3">
+            <div class="flex items-center justify-between pb-2 border-b border-border-warm">
+              <h3 class="font-headline text-title-lg text-text-warm-dark">Roti Bakar (Robak)</h3>
+              <span class="font-label text-label-md text-secondary-hover">20k – 29k</span>
+            </div>
+            <div class="flex flex-col gap-2 text-text-warm-dark">
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">Robak Rendang Cheese</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums">29k</span></div>
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">Robak Coklat Lotus</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums">23k</span></div>
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">Robak Coklat Keju Susu</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums">22k</span></div>
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">Robak Ovomaltine Keju</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums">25k</span></div>
+            </div>
+          </div>
+
+          <!-- Right Page (#F4F3F6) -->
+          <div class="bg-surface-light p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between pb-2 border-b border-border-subtle">
+              <h3 class="font-headline text-title-lg text-accent-primary">Snacks &amp; Toppings</h3>
+              <span class="font-label text-label-md text-text-muted">4k – 21k</span>
+            </div>
+            <div class="flex flex-col gap-2 text-text-primary">
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">Crispy Chicken Fillet</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums text-accent-primary">21k</span></div>
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">TOSS Cassava</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums text-accent-primary">15k</span></div>
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">French Fries Original</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums text-accent-primary">17k</span></div>
+              <div class="flex items-baseline gap-2"><span class="font-label text-body-md">Saus Cheese / Lotus</span><span class="flex-1 menu-dots h-2"></span><span class="font-label tabular-nums text-accent-primary">4k</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Chapter Dots & Scrollable Pills -->
+        <div class="flex items-center justify-center gap-2">
+          <span class="w-5 h-2 rounded-full bg-accent-primary"></span>
+          <span class="w-2 h-2 rounded-full bg-border-default"></span>
+          <span class="w-2 h-2 rounded-full bg-border-default"></span>
+          <span class="w-2 h-2 rounded-full bg-border-default"></span>
+          <span class="w-2 h-2 rounded-full bg-border-default"></span>
+          <span class="w-2 h-2 rounded-full bg-border-default"></span>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-accent-primary text-surface-light font-label text-label-md">Robak &amp; Snacks</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-border-default font-label text-label-md">Nasi &amp; Lemak</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-border-default font-label text-label-md">Mie &amp; Mangkok</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-secondary-soft text-text-warm-dark border border-border-warm font-label text-label-md">Special Ramadhan</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-border-default font-label text-label-md">Kopi &amp; Minuman</button>
+          <button type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-border-default font-label text-label-md">Shaved Ice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. "Pesan Meja Sekarang." WhatsApp Reservation Card -->
+    <section id="reservasi" class="bg-canvas py-10">
+      <div class="px-5">
+        <div class="rounded-lg overflow-hidden border border-border-default shadow-[0_16px_40px_rgba(13,31,51,0.14)] bg-surface-light flex flex-col">
+          <!-- Warm Top Header -->
+          <div class="bg-secondary-soft border-b border-border-warm p-5 flex flex-col gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-hover">RESERVASI CEPAT TANPA RIBET</span>
+              <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-text-warm-dark mt-0.5">Pesan Meja Sekarang.</h2>
+              <p class="font-body text-body-md text-text-warm-dark mt-1">
+                Pilih cabang, tentukan jam nongkrong, dan kirim langsung ke WhatsApp kasir.
+              </p>
+            </div>
+            <div class="rounded-md overflow-hidden border border-border-warm bg-surface-light flex items-center gap-3 p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNelAgBcl5iE_t_vMsLKR6tCmTj560fC9nb1magB-7xj9MaGQ8bZ2sl75fC0Uz-goZNBVE3ut04R2NY9XtlmAXqta4aRcE0SJvRc-F5VH_eOj6mwPiqxZxaR0wCleQ-ue3rRO9MvWZjksRyL_ljdcJtK5YelktsTgVPi4blYXxV7ZRqmoH-Gld_HCq6xQvjdONLRriCMsvJVGgaeqfGB9hQ0VUP-bpPwBWTeGCZj1r7Lb0OXUfBWZXtkn5" alt="Indoor Full AC / WFC" class="w-16 h-12 object-cover rounded">
+              <span class="font-label text-label-md text-accent-primary">Indoor Full AC / WFC • Cabang <span class="mejamu-branch-label">Tanray</span></span>
+            </div>
+          </div>
+
+          <!-- Form Controls -->
+          <div class="p-5 flex flex-col gap-4">
+            <!-- Branch Pills -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase text-text-muted">Pilih Cabang</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="branch-pill px-3.5 py-1.5 rounded-full bg-accent-primary text-surface-light font-label text-label-md">Tanray</button>
+                <button type="button" class="branch-pill px-3.5 py-1.5 rounded-full bg-surface-subtle text-text-primary border border-border-subtle font-label text-label-md">Siantan</button>
+                <button type="button" class="branch-pill px-3.5 py-1.5 rounded-full bg-surface-subtle text-text-primary border border-border-subtle font-label text-label-md">Pinyuh</button>
+                <button type="button" class="open-branch-modal px-3.5 py-1.5 rounded-full bg-accent-soft text-accent-primary border border-border-default font-label text-label-md">Lainnya ▾</button>
+              </div>
+            </div>
+
+            <!-- Date Pills -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase text-text-muted">Tanggal</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="px-3 py-1.5 rounded bg-accent-soft text-accent-primary border border-accent-primary font-label text-label-md">Hari Ini</button>
+                <button type="button" class="px-3 py-1.5 rounded bg-surface-subtle text-text-primary font-label text-label-md">Besok</button>
+                <button type="button" class="px-3 py-1.5 rounded bg-surface-subtle text-text-primary font-label text-label-md">Sabtu</button>
+                <button type="button" class="px-3 py-1.5 rounded bg-surface-subtle text-text-primary font-label text-label-md">Minggu</button>
+              </div>
+            </div>
+
+            <!-- 3-Column Time Grid -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase text-text-muted">Jam Kedatangan</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" class="py-2 rounded bg-surface-subtle text-text-primary font-label text-label-md tabular-nums">11:00</button>
+                <button type="button" class="py-2 rounded bg-surface-subtle text-text-primary font-label text-label-md tabular-nums">14:00</button>
+                <button type="button" class="py-2 rounded bg-accent-primary text-surface-light font-label text-label-md tabular-nums">19:00</button>
+              </div>
+            </div>
+
+            <!-- Guest Stepper -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase text-text-muted">Jumlah Tamu</span>
+              <div class="flex items-center justify-between px-3 py-1.5 rounded border border-border-default bg-surface-light">
+                <button type="button" id="guest-minus" class="w-8 h-8 rounded bg-surface-subtle text-accent-primary font-label text-label-lg" aria-label="Kurangi tamu">−</button>
+                <span id="guest-count" class="font-label text-label-lg text-text-primary tabular-nums">4 Orang</span>
+                <button type="button" id="guest-plus" class="w-8 h-8 rounded bg-surface-subtle text-accent-primary font-label text-label-lg" aria-label="Tambah tamu">+</button>
+              </div>
+            </div>
+
+            <!-- 3D Seat & Synced Pre-order Badges -->
+            <div class="px-3.5 py-2 rounded-full bg-accent-soft border border-border-default text-accent-primary font-label text-label-md text-center">
+              Area: Indoor AC / WFC • Meja #W4
+            </div>
+            <div class="px-3.5 py-2.5 rounded bg-accent-soft border border-border-default flex items-center justify-between text-accent-primary">
+              <span id="reservasi-preorder" class="font-label text-label-md">Pre-order: Rp 64k • 3 menu</span>
+              <span class="font-label text-label-sm text-text-muted">Bayar di kasir</span>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button type="button" class="w-full py-3 px-4 rounded bg-accent-primary text-surface-light font-label text-label-lg">
+                KIRIM VIA WHATSAPP
+              </button>
+              <button type="button" class="w-full py-3 px-4 rounded border-[1.5px] border-accent-primary text-accent-primary font-label text-label-lg">
+                PILIH MEJA DI 3D VIEW →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Drink & Shaved Ice Bar -->
+    <section id="minuman" class="bg-canvas pb-10">
+      <div class="bg-secondary py-2.5 overflow-hidden border-y border-border-warm">
+        <div class="animate-marquee whitespace-nowrap">
+          <span class="font-headline text-title-lg text-surface-light px-4">ICED BISCOFF COFFEE • SAKURA LYCHEE • FROZEN BLUE • BISCOFF SHAVED ICE •</span>
+          <span class="font-headline text-title-lg text-surface-light px-4">ICED BISCOFF COFFEE • SAKURA LYCHEE • FROZEN BLUE • BISCOFF SHAVED ICE •</span>
+        </div>
+      </div>
+
+      <div class="px-5 pt-8 flex flex-col gap-4">
+        <div>
+          <span class="inline-flex px-3 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm uppercase text-text-warm-dark">DRINK &amp; SHAVED ICE BAR</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent-primary mt-1.5">Segar di Setiap Tegukan.</h2>
+        </div>
+
+        <div class="flex gap-4 overflow-x-auto no-scrollbar py-2 px-1">
+          <article class="w-[210px] shrink-0 bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] -rotate-1 flex flex-col gap-2.5">
+            <span class="font-display text-headline-md text-secondary-hover tabular-nums">01</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1iHQ6iGW1JdbbZnwFlUhcHN7tC7pL4bkyEHt9aOiuybjeHmXXe3s1RtXsPflIiiNopHBSLihGYnwBODFW-SwGLB3EW5jm7WLgEQlQR19OkqmQEey0hYJ0UDBIv_dUd9tnxFIdDrHKZIX1n6-tZ9O2h7NnJiqZHMQy9AbNZv6sdcU3JOvK9A_Ykg1kWTjnsQCHhAd8Ynh8EPic_SZzZfywz95JOjYAyrHrQeDuBVqk-togpAh2rHS9FJHijrMRtQ" alt="Iced Biscoff Coffee" class="w-full h-44 object-cover rounded-md">
+            <h3 class="font-title text-label-lg text-accent-primary tabular-nums">ICED BISCOFF COFFEE 20k</h3>
+          </article>
+
+          <article class="w-[210px] shrink-0 bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] rotate-1 flex flex-col gap-2.5">
+            <span class="font-display text-headline-md text-secondary-hover tabular-nums">02</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdV1d-ynHXpc07zw6Y9GuqnTnE2Y68cE2B6DdeZActxWsrtNbTu3S8UH_CCwO9skpCbaLgSAum9Ru7p_acrGcu0Xju1rrdeVqb-2BytafQdzGMrb7EE-SisGnngVNzq3sZGRg6KQ95HysTwcEpWf8J7Nbs1_4KxpLKbRHrceadfSmxXJJOQnK--9T8VYzcSJCD-1tFtlEC0_LA8Qva8QeD4rtmF-Uv1S1BY1RMvkfJOdA3Foig9rvdx12BBIY" alt="Sakura Lychee" class="w-full h-44 object-cover rounded-md">
+            <h3 class="font-title text-label-lg text-accent-primary tabular-nums">SAKURA LYCHEE 16k</h3>
+          </article>
+
+          <article class="w-[210px] shrink-0 bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] -rotate-1 flex flex-col gap-2.5">
+            <span class="font-display text-headline-md text-secondary-hover tabular-nums">03</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx9Isenjtbaz2EJJwkmB406vXzaZoOa_gxEY3VeNAtly_F3uweluj3eohiiM0V5bxO2mZU3wZBZkQXmGVVfkwu2j80iisJZWzSlM-qpXhFl9Podm2xqMqzc-9mKyvTUVHA4pLoZGEUKcnnDWNMNLKrXvxcFMz_X8mWVcda_jvuMAkFilwCjOSdXgkbS-IcegGwXj2bNKCxyAqxkvljjvAnFOVvHcQVdFYL4RkkjvT2xudq6BTwAJapL3JJr7QWowA" alt="Iced Choco Macchiato" class="w-full h-44 object-cover rounded-md">
+            <h3 class="font-title text-label-lg text-accent-primary tabular-nums">ICED CHOCO MACCHIATO 21k</h3>
+          </article>
+
+          <article class="w-[210px] shrink-0 bg-surface-light border border-border-subtle rounded-lg p-4 shadow-[0_8px_24px_rgba(13,31,51,0.08)] rotate-1 flex flex-col gap-2.5">
+            <span class="font-display text-headline-md text-secondary-hover tabular-nums">04</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf_qzL-J8B8NI4Mq2JSk3YC3_OSFXPht46WioKCAOJhC_LufC6yJ1_K8FPPwx6XzLB-AiO_YUcSN4CUm4D0O1he6gbw43yZdJeVyh7Yp1GKwbGlOG1A98CnYqHnSdYMe7lbB1jCGW66gzWRMJr92ecdYA__H-ZdAauwaka6Xf0--kxGIV-7AFdEUN8tvhx4VjjwirWGwmZ0aqaB6g8BQ61m0WQtKw96ZjtyJYSUJxtxL7OQas7nOzwWzLAq2yFnvmsRGQ" alt="Biscoff Cheese Cake Shaved Ice" class="w-full h-44 object-cover rounded-md">
+            <h3 class="font-title text-label-lg text-accent-primary tabular-nums">BISCOFF SHAVED ICE 20k</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. "Special Ramadhan" Spotlight Card -->
+    <section class="bg-canvas pb-10">
+      <div class="px-5">
+        <div class="bg-secondary rounded-lg p-6 shadow-[0_16px_40px_rgba(13,31,51,0.14)] flex flex-col items-center text-center gap-4">
+          <span class="px-3 py-1 rounded-full bg-accent-active text-surface-light font-label text-label-sm uppercase">SPECIAL RAMADHAN • TOSS CAFE</span>
+          <div class="w-44 h-44 rounded-full p-1.5 bg-surface-light shadow-[0_8px_24px_rgba(13,31,51,0.14)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKwLgOKUo9RN5GLRJmk9P4LFW7n6aYKGL1z_EWJTEwQbnF1-M1JHHTBMNTzNgePnuk3obttjOhqyACEQ7Z-eW1y_-247aJRDyFvYttJczAQLabFbrqDflRE4qGieHRl8_nCOGeL0gNH7edn7ycEpxAHuVS3REB5X8U4cnRNt6tNxWKG3NoxRgcBLGxPdPmjkK0RlUy-n4wZGbqDX4YapgCHOe_wH73lGbs5InWPMcHwv6-2dNZ0TNXtyIk1eVp7-hNQg" alt="Roti Canai Rendang" class="w-full h-full object-cover rounded-full">
+          </div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-surface-light">Roti Canai Rendang — 28k</h2>
+          <p class="font-body text-body-md text-text-warm-dark bg-secondary-soft border border-border-warm rounded-md px-3.5 py-2.5">
+            Roti canai berlapis renyah dan rendang sapi empuk. Juga tersedia: <span class="font-semibold">Mie Pedas Lava — 14k</span>!
+          </p>
+          <span class="px-3 py-1.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">
+            Mie Pedas Lava 14k • Khusus Tanray &amp; Siantan
+          </span>
+          <button type="button" class="add-item-btn w-full py-3 rounded bg-surface-light text-accent-primary font-label text-label-lg" data-name="Roti Canai Rendang" data-price="28">
+            + TAMBAH KE MEJA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. "Setiap Jam Punya Cerita." Band -->
+    <section class="bg-canvas pb-10">
+      <div class="px-5">
+        <div class="bg-secondary-soft border border-border-warm rounded-lg p-5 flex flex-col gap-3">
+          <div>
+            <span class="font-label text-label-sm uppercase text-secondary-hover">#TOSSUPYOURDAY</span>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-text-warm-dark">Setiap Jam Punya Cerita.</h2>
+          </div>
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+            <div class="w-44 shrink-0 bg-surface-light border border-border-subtle rounded-md p-3.5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-secondary-hover tabular-nums">09:00 – 12:00</span>
+              <h3 class="font-title text-label-lg text-accent-primary">WFC &amp; KOPI INDOOR AC</h3>
+            </div>
+            <div class="w-44 shrink-0 bg-surface-light border border-border-subtle rounded-md p-3.5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-secondary-hover tabular-nums">12:00 – 15:00</span>
+              <h3 class="font-title text-label-lg text-accent-primary">MAKAN SIANG HEMAT</h3>
+            </div>
+            <div class="w-44 shrink-0 bg-surface-light border border-border-subtle rounded-md p-3.5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-secondary-hover tabular-nums">15:00 – 18:00</span>
+              <h3 class="font-title text-label-lg text-accent-primary">SHAVED ICE SORE</h3>
+            </div>
+            <div class="w-44 shrink-0 bg-surface-light border border-border-subtle rounded-md p-3.5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-secondary-hover tabular-nums">18:00 – 21:00</span>
+              <h3 class="font-title text-label-lg text-accent-primary">KUMPUL KELUARGA</h3>
+            </div>
+            <div class="w-44 shrink-0 bg-surface-light border border-border-subtle rounded-md p-3.5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-secondary-hover tabular-nums">21:00 – 23:00</span>
+              <h3 class="font-title text-label-lg text-accent-primary">NONGKRONG MIE LAVA</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. "Dua Racikan. Satu Meja." Tall 4:5 Split Slider -->
+    <section class="bg-canvas pb-10">
+      <div class="px-5 flex flex-col gap-4">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-accent-primary text-center">Dua Racikan. Satu Meja.</h2>
+
+        <div id="split-container" class="relative h-[380px] rounded-lg overflow-hidden border border-border-default shadow-[0_16px_40px_rgba(13,31,51,0.14)] select-none">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMfgRlhhweEsn6YCWEh4eab7zmA2cfpkY5Abf5V-1gAWayKrM5uAzoKro5VE42qu2gaE4_elGyd_P-kvuXPFccz_RjQD1N0DOSpFhW0WnYDBIYjKgVYnaeSmbKHdvCasZY9eySu57oTQUoFcxJ1P85MO3UEKzS0P_YWjTit0dP6XnQLCNLI3eATSYG4g7_B5XOLEbDkxrfaILCV08Vyl7EBhftJWcqK-wsaUJ_QoEqMjM3Vl8EspMjJ_e-A_E" alt="Kopi dan Es Serut TOSS" class="absolute inset-0 w-full h-full object-cover">
+          <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-surface-light text-accent-primary font-label text-label-sm">KOPI &amp; ES SERUT</span>
+
+          <div id="split-left" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9EcbOgBON_fDAJz45zeO8tS9hACA7rYibQ5-R8IAr-OAsX2Rl2Q5RDvDTst4Du0yCmAPrZn7kss9f-NJyv6bZoGQMGt1ncoBUz5Cx5y-0Cq9U2NsfCZoImvGJL20ZX9VqNkFB0hK7ocaf-Hbq9iSTES6-AGlr3CcwzEXQs138gxTZslHJMLwOuOiJM1q1yXqifYSGM2zICWcw3jOPMjYaQbTAYDf6Q1JKDfcqCtrzEWnGbQSUVn1vf8FcuUja" alt="Robak dan Dapur TOSS" class="w-[350px] max-w-none h-full object-cover">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-soft border border-border-warm text-text-warm-dark font-label text-label-sm">ROBAK &amp; DAPUR</span>
+          </div>
+
+          <div id="split-divider" class="absolute inset-y-0 w-1 bg-surface-light cursor-ew-resize" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-accent-primary text-surface-light border-2 border-surface-light flex items-center justify-center shadow-[0_8px_24px_rgba(13,31,51,0.2)]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+            </div>
+          </div>
+
+          <div class="absolute bottom-4 inset-x-4 bg-surface-light border border-border-subtle rounded-lg p-3 shadow-[0_16px_40px_rgba(13,31,51,0.14)] flex flex-col items-center gap-2 text-center">
+            <span class="font-title text-label-lg text-accent-primary">Siap pesan kombinasi favoritmu?</span>
+            <a href="#reservasi" class="w-full py-2.5 px-4 rounded bg-accent-primary text-surface-light font-label text-label-md">PESAN MEJA VIA WHATSAPP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Compact 2-Column Poseidon Active Footer -->
+  <footer class="px-5 pb-8">
+    <div class="bg-accent-active text-surface-light rounded-lg p-6 shadow-[0_16px_40px_rgba(13,31,51,0.14)] flex flex-col gap-6">
+      <div class="flex items-center gap-3 pb-4 border-b border-accent-hover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBigKQwx9zOcFQaAEgaV-Y8w3H7Kv2yN6ecIOSfB7l_QQho-613j9p99a7QDiLBNbMVOGhrykhQrJbNHvtsnDX4P_VxIWIfuAJnWd4L6vlGs-tTajZmOh60mdQpyJHZhMleuWFdMJp_pcZFDv8Ca82fMhvfxU8fcp4vKQF_cQbeLRxDHklEfhuSRMdMPVyB2kyVHZoU3Y_CEuheNVD4SuFqftX1lIgevIl1rdnrrDsuC4Qnk27Zi6VTwfR8" alt="Logo Resmi TOSS Cafe" class="w-11 h-11 rounded object-cover border border-border-warm">
+        <div>
+          <h2 class="font-headline text-title-lg text-surface-light">Tos Dulu, Baru Nongkrong!</h2>
+          <span class="font-label text-label-md text-border-warm">#TOSSupyourday</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-5">
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-sm uppercase text-border-warm">LOKASI CABANG</h3>
+          <span class="font-body text-body-md">TOSS Tanray</span>
+          <span class="font-body text-body-md">TOSS Siantan</span>
+          <span class="font-body text-body-md">TOSS Pinyuh</span>
+          <span class="font-body text-body-md">TOSS Ketapang</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-sm uppercase text-border-warm">JAM BUKA</h3>
+          <span class="font-body text-body-md">Sen–Jum: 10:00–23:00</span>
+          <span class="font-body text-body-md">Sab–Min: 09:00–23:30</span>
+          <span class="font-body text-body-md">WFC &amp; Wi-Fi Kencang</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-sm uppercase text-border-warm">SOSMED</h3>
+          <a href="#beranda" class="font-body text-body-md">IG @tosscafe.id</a>
+          <a href="#beranda" class="font-body text-body-md">TikTok @tosscafe.id</a>
+          <a href="#reservasi" class="font-body text-body-md">WhatsApp Reservasi</a>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-sm uppercase text-border-warm">NAVIGASI</h3>
+          <a href="#atur-meja" class="font-body text-body-md">Atur Meja</a>
+          <a href="#menu" class="font-body text-body-md">Buku Menu</a>
+          <a href="#reservasi" class="font-body text-body-md">Pesan Meja</a>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-accent-hover flex items-center justify-between font-body text-label-md text-accent-soft">
+        <span>© 2026 TOSS Cafe • Est. 2015</span>
+        <span>100% Halal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal C: Pilih Cabang TOSS Cafe (Mobile Bottom Sheet) -->
+  <div id="branch-modal" role="dialog" aria-modal="true" aria-labelledby="branch-modal-title" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-accent-active/70">
+    <div class="w-full max-w-[390px] bg-surface-light border-t border-border-default rounded-t-lg shadow-[0_16px_40px_rgba(13,31,51,0.22)] flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-border-subtle flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="font-label text-label-sm uppercase text-secondary-hover">JARINGAN CABANG TOSS</span>
+            <h2 id="branch-modal-title" class="font-headline text-title-lg text-accent-primary">Pilih Cabang Terdekatmu</h2>
+          </div>
+          <button type="button" id="close-branch-modal" aria-label="Tutup modal cabang" class="w-9 h-9 rounded bg-surface-subtle text-accent-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="relative">
+          <span class="material-symbols-outlined text-text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="branch-search" type="search" placeholder="Cari nama cabang atau area..." class="w-full pl-10 pr-3 py-2 rounded bg-surface-light border border-border-default text-text-primary placeholder:text-text-muted font-body text-body-md">
+        </div>
+      </div>
+
+      <div class="p-4 flex flex-col gap-3 max-h-[340px] overflow-y-auto" id="branch-card-grid">
+        <button type="button" data-branch="Tanray" class="branch-card text-left p-3.5 rounded-md border-[1.5px] border-accent-primary bg-accent-soft/40 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-title text-title-md text-accent-primary">TOSS Tanray</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">Buka</span>
+          </div>
+          <p class="font-body text-body-md text-text-muted">Jl. Tanjung Raya II • 10:00 – 23:00 WIB</p>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Ada Mie Pedas Lava &amp; KuNyah</span>
+        </button>
+
+        <button type="button" data-branch="Siantan" class="branch-card text-left p-3.5 rounded-md border border-border-subtle bg-surface-light flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-title text-title-md text-accent-primary">TOSS Siantan</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">Buka</span>
+          </div>
+          <p class="font-body text-body-md text-text-muted">Jl. Khatulistiwa, Siantan • 10:00 – 23:00 WIB</p>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Ada Mie Pedas Lava &amp; KuNyah</span>
+        </button>
+
+        <button type="button" data-branch="Pinyuh" class="branch-card text-left p-3.5 rounded-md border border-border-subtle bg-surface-light flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-title text-title-md text-accent-primary">TOSS Pinyuh</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">Buka</span>
+          </div>
+          <p class="font-body text-body-md text-text-muted">Jl. Raya Sungai Pinyuh • 10:00 – 22:30 WIB</p>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Ada Nasi Mangkok KuNyah</span>
+        </button>
+
+        <button type="button" data-branch="Ketapang" class="branch-card text-left p-3.5 rounded-md border border-border-subtle bg-surface-light flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-title text-title-md text-accent-primary">TOSS Ketapang</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">Buka</span>
+          </div>
+          <p class="font-body text-body-md text-text-muted">Jl. R. Suprapto, Ketapang • 10:00 – 23:00 WIB</p>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-soft border border-border-warm font-label text-label-sm text-secondary-hover">Ada Nasi Mangkok KuNyah</span>
+        </button>
+
+        <button type="button" data-branch="Ayani" class="branch-card text-left p-3.5 rounded-md border border-border-subtle bg-surface-light flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-title text-title-md text-accent-primary">TOSS Ayani</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">Buka</span>
+          </div>
+          <p class="font-body text-body-md text-text-muted">Jl. Jend. Ahmad Yani • 10:00 – 23:00 WIB</p>
+        </button>
+
+        <button type="button" data-branch="Kubu Raya" class="branch-card text-left p-3.5 rounded-md border border-border-subtle bg-surface-light flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-title text-title-md text-accent-primary">TOSS Kubu Raya</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-primary font-label text-label-sm">Buka</span>
+          </div>
+          <p class="font-body text-body-md text-text-muted">Jl. Arteri Supadio • 10:00 – 23:00 WIB</p>
+        </button>
+      </div>
+
+      <div class="p-4 bg-secondary-soft border-t border-border-warm">
+        <button type="button" id="confirm-branch-btn" class="w-full py-3 rounded bg-accent-primary text-surface-light font-label text-label-lg">
+          Konfirmasi Cabang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14. Persistent Fixed Bottom Marquee -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-secondary py-2 border-t border-border-warm overflow-hidden">
+    <div class="animate-marquee whitespace-nowrap">
+      <span class="font-headline text-title-lg text-surface-light px-3">• #TOSSUPYOURDAY • ROBAK RENDANG CHEESE 29K • SPECIAL RAMADHAN ROTI CANAI RENDANG 28K • MIE PEDAS LAVA 14K TANRAY &amp; SIANTAN •</span>
+      <span class="font-headline text-title-lg text-surface-light px-3">• #TOSSUPYOURDAY • ROBAK RENDANG CHEESE 29K • SPECIAL RAMADHAN ROTI CANAI RENDANG 28K • MIE PEDAS LAVA 14K TANRAY &amp; SIANTAN •</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile nav drawer toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      menuBtn?.addEventListener('click', () => {
+        if (!drawer) return;
+        const isHidden = drawer.hasAttribute('hidden');
+        if (isHidden) {
+          drawer.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer?.setAttribute('hidden', '');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Interactive Mejamu Add-to-Table
+      let total = 64;
+      let itemCount = 3;
+      const totalEl = document.getElementById('mejamu-total');
+      const listEl = document.getElementById('mejamu-list');
+      const reservasiPreorder = document.getElementById('reservasi-preorder');
+
+      document.querySelectorAll('.add-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-name');
+          const price = Number(btn.getAttribute('data-price') || 0);
+          total += price;
+          itemCount += 1;
+          if (totalEl) totalEl.textContent = 'Rp ' + total + 'k';
+          if (reservasiPreorder) reservasiPreorder.textContent = 'Pre-order: Rp ' + total + 'k • ' + itemCount + ' menu';
+          if (listEl && name) {
+            const li = document.createElement('li');
+            li.className = 'flex items-center justify-between font-body text-body-md';
+            li.innerHTML = '<span>1× ' + name + '</span><span class="font-label tabular-nums">' + price + 'k</span>';
+            listEl.appendChild(li);
+          }
+        });
+      });
+
+      // Guest stepper
+      let guests = 4;
+      const guestEl = document.getElementById('guest-count');
+      document.getElementById('guest-minus')?.addEventListener('click', () => {
+        if (guests > 1) { guests--; if (guestEl) guestEl.textContent = guests + ' Orang'; }
+      });
+      document.getElementById('guest-plus')?.addEventListener('click', () => {
+        if (guests < 12) { guests++; if (guestEl) guestEl.textContent = guests + ' Orang'; }
+      });
+
+      // Split slider drag (mouse + touch)
+      const container = document.getElementById('split-container');
+      const leftPane = document.getElementById('split-left');
+      const divider = document.getElementById('split-divider');
+      let dragging = false;
+      function updateSplit(clientX) {
+        if (!container || !leftPane || !divider) return;
+        const rect = container.getBoundingClientRect();
+        const pct = Math.max(15, Math.min(85, ((clientX - rect.left) / rect.width) * 100));
+        leftPane.style.width = pct + '%';
+        divider.style.left = pct + '%';
+      }
+      if (container && leftPane && divider) {
+        divider.addEventListener('mousedown', () => { dragging = true; });
+        window.addEventListener('mouseup', () => { dragging = false; });
+        container.addEventListener('mousemove', (e) => { if (dragging) updateSplit(e.clientX); });
+        divider.addEventListener('touchstart', () => { dragging = true; }, { passive: true });
+        window.addEventListener('touchend', () => { dragging = false; });
+        container.addEventListener('touchmove', (e) => {
+          if (dragging && e.touches[0]) updateSplit(e.touches[0].clientX);
+        }, { passive: true });
+      }
+
+      // Branch Modal Sheet
+      const branchModal = document.getElementById('branch-modal');
+      const closeModalBtn = document.getElementById('close-branch-modal');
+      const confirmBranchBtn = document.getElementById('confirm-branch-btn');
+      const branchSearch = document.getElementById('branch-search');
+      const navBranchName = document.getElementById('nav-branch-name');
+      const builderBranchName = document.getElementById('builder-branch-name');
+      let selectedBranch = 'Tanray';
+
+      function openBranchModal() { if (branchModal) branchModal.hidden = false; }
+      function closeBranchModal() { if (branchModal) branchModal.hidden = true; }
+
+      document.querySelectorAll('.open-branch-modal').forEach((el) => {
+        el.addEventListener('click', openBranchModal);
+      });
+      closeModalBtn?.addEventListener('click', closeBranchModal);
+      branchModal?.addEventListener('click', (e) => {
+        if (e.target === branchModal) closeBranchModal();
+      });
+
+      document.querySelectorAll('.branch-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedBranch = card.getAttribute('data-branch') || 'Tanray';
+          document.querySelectorAll('.branch-card').forEach((c) => {
+            c.classList.remove('border-[1.5px]', 'border-accent-primary', 'bg-accent-soft/40');
+            c.classList.add('border', 'border-border-subtle', 'bg-surface-light');
+          });
+          card.classList.remove('border', 'border-border-subtle', 'bg-surface-light');
+          card.classList.add('border-[1.5px]', 'border-accent-primary', 'bg-accent-soft/40');
+        });
+      });
+
+      confirmBranchBtn?.addEventListener('click', () => {
+        if (navBranchName) navBranchName.textContent = selectedBranch;
+        if (builderBranchName) builderBranchName.textContent = selectedBranch;
+        document.querySelectorAll('.mejamu-branch-label').forEach((el) => {
+          el.textContent = selectedBranch;
+        });
+        document.querySelectorAll('.branch-pill').forEach((pill) => {
+          const isMatch = pill.textContent.trim() === selectedBranch;
+          pill.className = isMatch
+            ? 'branch-pill px-3.5 py-1.5 rounded-full bg-accent-primary text-surface-light font-label text-label-md'
+            : 'branch-pill px-3.5 py-1.5 rounded-full bg-surface-subtle text-text-primary border border-border-subtle font-label text-label-md';
+        });
+        closeBranchModal();
+      });
+
+      branchSearch?.addEventListener('input', (e) => {
+        const q = (e.target.value || '').trim().toLowerCase();
+        document.querySelectorAll('.branch-card').forEach((card) => {
+          const text = (card.textContent || '').toLowerCase();
+          card.hidden = q.length > 0 && !text.includes(q);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
